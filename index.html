@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>رمضان كريم يا غاليين</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      /* خلفية ليلية رمضانية */
+      background: radial-gradient(circle at center, #1a2a6c, #b21f1f, #fdbb2d);
+      background-attachment: fixed;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* إضافة نجوم خفيفة في الخلفية */
+    body::before {
+      content: "⭐";
+      position: absolute;
+      top: 10%; left: 20%; opacity: 0.3; font-size: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 30px;
+      text-align: center;
+      width: 90%;
+      max-width: 450px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      border: 4px solid #f1c40f; /* إطار ذهبي */
+      animation: pop 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    /* زينة الفانوس فوق الكارت */
+    .card::before {
+      content: "🌙";
+      font-size: 40px;
+      position: absolute;
+      top: -30px;
+      right: 20px;
+    }
+
+    @keyframes pop {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    h1 {
+      color: #2c3e50;
+      margin-bottom: 5px;
+      font-size: 24px;
+    }
+
+    h2 {
+      color: #d35400; /* لون نحاسي رمضاني */
+      margin-top: 0;
+    }
+
+    p {
+      color: #444;
+      font-size: 18px;
+      line-height: 1.6;
+      font-weight: bold;
+    }
+
+    .images {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .images img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%; /* صور دائرية لستايل أرقى */
+      object-fit: cover;
+      border: 3px solid #f1c40f;
+      transition: transform 0.3s;
+    }
+
+    .images img:hover {
+      transform: scale(1.1);
+    }
+
+    button {
+      background: linear-gradient(45deg, #d35400, #f1c40f);
+      color: white;
+      border: none;
+      padding: 15px 35px;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(211, 84, 0, 0.4);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(211, 84, 0, 0.6);
+    }
+
+    /* تأثيرات الاحتفال (نجوم وأهلة) */
+    .star {
+      position: fixed;
+      pointer-events: none;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>رمضان كريم يا غاليين 🌙</h1>
+    <h2>عساكم من عواده ✨</h2>
+
+    <p id="message">
+      كل سنة وانتم طيبين وبخير <br>
+      رمضان مبارك عليكم وعلى أحبابكم <br>
+      تفضلوا دايمًا منورين حياتي 🌙⭐
+    </p>
+
+    <div class="images">
+      <img src="IMG-20250730-WA0005.jpg">
+      <img src="IMG-20260224-WA0010.jpg">
+      <img src="IMG-20260224-WA0011.jpg">
+      <img src="IMG-20260224-WA0012.jpg">
+    </div>
+
+    <button onclick="ramadanSurprise()">افتح الهدية 🎁</button>
+  </div>
+
+  <script>
+    function ramadanSurprise() {
+      // تغيير النص
+      const msg = document.getElementById("message");
+      msg.innerHTML = "✨ تقبل الله منا ومنكم صالح الأعمال ✨<br>ربنا يجعل أيامكم كلها بركة وسعادة ❤️";
+      msg.style.color = "#d35400";
+
+      // تساقط نجوم وأهلة ذهبية
+      const symbols = ['🌙', '⭐', '✨', '🕌'];
+      for (let i = 0; i < 40; i++) {
+        let star = document.createElement("div");
+        star.className = "star";
+        star.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.top = "-50px";
+        star.style.fontSize = (Math.random() * 20 + 10) + "px";
+        star.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        star.style.color = "#f1c40f";
+        
+        document.body.appendChild(star);
+        setTimeout(() => star.remove(), 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>
